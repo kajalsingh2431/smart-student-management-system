@@ -1,6 +1,20 @@
-venv/
+# Python
 __pycache__/
-*.pyc
-students.db
+*.py[cod]
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables
 .env
+
+# VS Code
 .vscode/
+
+# Database
+students.db
+
+# Cache
+.pytest_cache/

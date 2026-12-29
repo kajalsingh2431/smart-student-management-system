@@ -1,22 +1,75 @@
-{% with messages = get_flashed_messages(with_categories=true) %}
-    {% for category, message in messages %}
-        <div class="alert {{ category }}">
-            {{ message }}
-        </div>
-    {% endfor %}
-{% endwith %}
-<form method="POST">
 
-    <input type="text" name="name"
-           placeholder="Student Name" required >
+<!DOCTYPE html>
+<html lang="en">
 
-    <input type="text" name="roll"
-           placeholder="Roll Number" required >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student</title>
 
-    <input type="text" name="course"
-           placeholder="Course" required >
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
 
-    <button type="submit">Save Student</button>
+<body>
 
-</form>
+<div class="container">
 
+    <h1>Add New Student</h1>
+
+    <p>Enter student information below.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <form action="{{ url_for('add_student_page') }}" method="POST">
+
+        <input type="text" name="name"
+               placeholder="Student Name" required>
+
+        <br>
+
+        <input type="text" name="roll"
+               placeholder="Roll Number" required>
+
+        <br>
+
+        <input type="text" name="course"
+               placeholder="Course" required>
+
+        <br>
+
+        <input type="email" name="email"
+               placeholder="Email Address">
+
+        <br>
+
+        <input type="tel" name="phone"
+               placeholder="Phone Number">
+
+        <br><br>
+
+        <button type="submit">Save Student</button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('view_students') }}" class="btn">
+        Back to Students
+    </a>
+
+    <div class="footer">
+        Smart Student Management System
+        | Developed using Python, Flask and SQLite
+    </div>
+
+</div>
+
+</body>
+</html>

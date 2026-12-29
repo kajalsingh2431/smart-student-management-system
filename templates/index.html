@@ -1,25 +1,366 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Student Management System</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Student Management System</title>
+
     <link rel="stylesheet"
     href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f1f5f9;
+        color: #1e293b;
+    }
+
+    .container {
+        width: calc(100% - 30px);
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 30px;
+        text-align: center;
+        background: white;
+        border-radius: 12px;
+    }
+
+    h1 {
+        color: #1e3a8a;
+        font-size: 32px;
+        overflow-wrap: anywhere;
+    }
+
+    .subtitle {
+        color: #64748b;
+        margin-bottom: 35px;
+    }
+
+    .stats {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+        margin: 35px 0;
+    }
+
+    .card {
+        background: #f8fafc;
+        padding: 25px;
+        border-radius: 12px;
+        width: 220px;
+        max-width: 100%;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .card h2 {
+        color: #2563eb;
+        font-size: 36px;
+    }
+
+    .actions {
+        margin-top: 30px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 12px 20px;
+        margin: 8px;
+        background: #2563eb;
+        color: white;
+        text-decoration: none;
+        border-radius: 7px;
+    }
+
+    .footer {
+        margin-top: 40px;
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+    }
+
+    th, td {
+        padding: 12px;
+        border: 1px solid #e2e8f0;
+        overflow-wrap: anywhere;
+    }
+
+    th {
+        background: #243b64;
+        color: white;
+    }
+
+    @media (max-width: 600px) {
+        .container {
+            width: calc(100% - 20px);
+            margin: 10px auto;
+            padding: 15px 10px;
+        }
+
+        h1 {
+            font-size: 23px;
+            line-height: 1.4;
+        }
+
+        h2 {
+            font-size: 19px;
+        }
+
+        .stats {
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card {
+            width: 100%;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .actions .btn {
+            width: 90%;
+        }
+
+        table {
+            display: block;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .footer {
+            font-size: 11px;
+        }
+    }
+    .course-section {
+    width: 100%;
+    max-width: 500px;
+    height: 350px;
+    margin: 20px auto;
+    padding: 15px;
+    background: #ffffff;
+    border-radius: 12px;
+}
+
+.search-section {
+    margin: 30px auto;
+}
+
+.search-section input {
+    max-width: 100%;
+    width: 280px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.search-section button {
+    padding: 12px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .course-section {
+        height: 280px;
+        padding: 10px;
+    }
+
+    .search-section input {
+        width: 100%;
+    }
+}
+</style>
 </head>
+
 <body>
 
 <div class="container">
-    <h1>Student Management System</h1>
 
-    <p>Manage your student records easily.</p>
+    <h1>Smart Student Management System</h1>
 
-    <a href="/add-student">
-        <button>Add Student</button>
-    </a>
+    <p class="subtitle">
+        Manage your student records easily and efficiently.
+    </p>
 
-    <a href="/view-students">
-        <button>View Students</button>
-    </a>
+    <div class="stats">
+
+        <div class="card">
+            <h2>{{ total_students }}</h2>
+            <p>Total Students</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ total_courses }}</h2>
+            <p>Total Courses</p>
+        </div>
+
+    </div>
+
+    <div class="actions">
+
+        <a href="/add-student" class="btn">
+            + Add Student
+        </a>
+
+        <a href="/view-students" class="btn">
+            View Students
+        </a>
+
+    </div>
+
+<div class="search-section">
+
+    <h2>Search Student</h2>
+
+    <form action="/search" method="GET">
+
+        <input
+            type="text"
+            name="q"
+            placeholder="Search by name, roll, email or phone"
+            required
+        >
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+</div>
+
+
+<h2>Recent Students</h2>
+
+<table border="1" cellpadding="12"
+       cellspacing="0"
+       style="width:100%; background:white;
+       border-collapse:collapse;">
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Roll Number</th>
+        <th>Course</th>
+    </tr>
+
+    {% for student in recent_students %}
+    <tr>
+        <td>{{ student[0] }}</td>
+        <td>{{ student[1] }}</td>
+        <td>{{ student[2] }}</td>
+        <td>{{ student[3] }}</td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="4">No students registered yet.</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<h2>Course-wise Student Statistics</h2>
+
+<table border="1" cellpadding="12"
+       cellspacing="0"
+       style="width:100%; background:white;
+       border-collapse:collapse;">
+
+    <tr>
+        <th>Course Name</th>
+        <th>Total Students</th>
+    </tr>
+
+    {% for course, count in course_statistics %}
+    <tr>
+        <td>{{ course }}</td>
+        <td>{{ count }}</td>
+    </tr>
+
+    {% else %}
+    <tr>
+        <td colspan="2">No course data available.</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+
+<h2>Course Distribution</h2>
+
+<div class="course-section">
+    <canvas id="courseChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const courseLabels = [
+        {% for course, count in course_statistics %}
+            {{ course | tojson }}{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ];
+
+    const courseCounts = [
+        {% for course, count in course_statistics %}
+            {{ count }}{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ];
+
+    const chartCanvas = document.getElementById('courseChart');
+
+    if (courseLabels.length > 0) {
+        new Chart(chartCanvas, {
+            type: 'doughnut',
+            data: {
+                labels: courseLabels,
+                datasets: [{
+                    label: 'Number of Students',
+                    data: courseCounts,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    title: {
+                        display: true,
+                        text: 'Students by Course'
+                    }
+                }
+            }
+        });
+    }
+</script>
+
+
+    <div class="footer">
+        Smart Student Management System | Developed using Python, Flask and SQLite
+    </div>
+
 </div>
 
 </body>

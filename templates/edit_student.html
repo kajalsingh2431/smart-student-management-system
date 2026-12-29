@@ -1,7 +1,11 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Edit Student</title>
 
     <link rel="stylesheet"
@@ -12,24 +16,74 @@
 
 <div class="container">
 
-    <h1>Edit Student</h1>
+    <h1>Edit Student Details</h1>
+
+    <p>Update the student's information below.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
 
     <form method="POST">
 
-        <input type="text" name="name"
-        value="{{ student[1] }}" required>
+        <input type="text"
+               name="name"
+               placeholder="Student Name"
+               value="{{ student[1] }}"
+               required>
 
-        <input type="text" name="roll"
-        value="{{ student[2] }}" required>
+        <br>
 
-        <input type="text" name="course"
-        value="{{ student[3] }}" required>
+        <input type="text"
+               name="roll"
+               placeholder="Roll Number"
+               value="{{ student[2] }}"
+               required>
 
-        <button type="submit">Update Student</button>
+        <br>
+
+        <input type="text"
+               name="course"
+               placeholder="Course"
+               value="{{ student[3] }}"
+               required>
+
+        <br>
+
+        <input type="email"
+               name="email"
+               placeholder="Email Address"
+               value="{{ student[4] or '' }}">
+
+        <br>
+
+        <input type="tel"
+               name="phone"
+               placeholder="Phone Number"
+               value="{{ student[5] or '' }}">
+
+        <br><br>
+
+        <button type="submit">
+            Update Student
+        </button>
 
     </form>
 
-    <a href="/view-students">Back to Students</a>
+    <br>
+
+    <a href="{{ url_for('view_students') }}" class="btn">
+        Back to Students
+    </a>
+
+    <div class="footer">
+        Smart Student Management System
+        | Developed using Python, Flask and SQLite
+    </div>
 
 </div>
 
